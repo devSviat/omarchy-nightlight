@@ -201,7 +201,7 @@ Panel {
 
           Button {
             text: root.busy ? "Setting up…" : "I agree — enable night light"
-            enabled: !root.busy && root.service && root.service.disclosure !== ""
+            enabled: !root.busy && !!root.service && root.service.disclosure !== ""
             foreground: root.foreground
             fontFamily: root.fontFamily
             fontSize: Style.font.bodySmall
