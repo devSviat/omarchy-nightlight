@@ -330,7 +330,7 @@ and that turning the tint off or tearing down hands the theme colour back.
 
 ## Requirements
 
-Omarchy 4 (Quattro), tested on 4.6.0; `hyprsunset` 0.4 or newer, Python 3.10 or newer. No external Python
+Omarchy 4 (Quattro), tested on 4.6.1; `hyprsunset` 0.4 or newer, Python 3.10 or newer. No external Python
 packages and no other dependencies — the solar calculation is stdlib arithmetic.
 `systemd` comes with Omarchy. Keyboard tint additionally needs `asusctl`.
 
