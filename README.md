@@ -180,29 +180,6 @@ omarchy-shell sviat.nightlight rebuild
 omarchy-shell shell toggle sviat.nightlight   # open the panel
 ```
 
-### Using the indicator instead of a bar widget
-
-If you would rather not have a second night light icon, `indicators/NightLight.qml`
-replaces the stock mark in the centre-bar indicator cluster with one that follows the
-ramp. Clone the indicators widget, drop the file in, and leave this plugin out of the bar:
-
-```bash
-omarchy plugin clone omarchy.indicators
-cp indicators/NightLight.qml ~/.config/omarchy/plugins/<you>.indicators/indicators/
-omarchy restart shell
-```
-
-Then in `~/.config/omarchy/shell.json`, remove the `sviat.nightlight` entry from
-`bar.layout` and add `{ "id": "sviat.nightlight" }` to the top-level `plugins` array —
-that keeps the plugin enabled so its service still loads, without placing a widget.
-
-Clicking switches the night light off, clicking again returns to Auto. The mark stays on
-screen while off — an inactive indicator is given `opacity: 0` and `interactive: false`,
-so a mark that hid itself would take the only control for undoing that with it.
-
-The mark falls back to the stock `omarchy.nightlight` toggle if this plugin is ever
-disabled, so it keeps working either way.
-
 ## Configuration
 
 `~/.config/nightlight/config.json`:
@@ -280,8 +257,7 @@ next step in the ladder fires, at most `step_minutes` later. For a hold that las
 On or Off.
 
 All state lives in a single `service` plugin. Bar widgets are instantiated once per
-monitor and an indicator mark is instantiated twice over — active strip and hover
-fold-out — so anything holding its own copy of the state would drift, and clicking one
+monitor, so anything holding its own copy of the state would drift, and clicking one
 copy would leave the others stale. The panel is read-only; every side effect goes
 through the one singleton.
 
