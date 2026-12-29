@@ -5,10 +5,8 @@ import "Model.js" as Model
 
 // The single owner of night light state.
 //
-// Everything that reads this can exist more than once on screen: bar widgets
-// are instantiated once per monitor, and an indicator mark is instantiated
-// twice over (the active strip and the hover fold-out). If each copy ran its
-// own Process they would drift, and a click on one copy would leave the others
+// Bar widgets are instantiated once per monitor. If each copy ran its own
+// Process they would drift, and a click on one copy would leave the others
 // showing stale state. So all the shelling out happens here, exactly once, and
 // the visual pieces only read properties and call these functions.
 Item {
@@ -61,9 +59,8 @@ Item {
   readonly property real rampFraction: Model.rampFraction(
     status.scheduledTemperature, status.eveningTemp, status.nightTemp)
 
-  // "day" | "dusk" | "night" | "deep" | "on" | "off". Consumers map this to a
-  // glyph; keeping the thresholds here means the bar widget and any indicator
-  // mark reading this service can never disagree about which stage we are in.
+  // "day" | "dusk" | "night" | "deep" | "on" | "off". The bar widget maps this
+  // to a glyph.
   readonly property string stage: Model.rampStage(root.tinted, root.rampFraction, root.mode)
   readonly property string stageLabel: Model.stageLabel(root.stage)
 

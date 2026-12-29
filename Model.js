@@ -156,8 +156,7 @@ function summaryLine(status) {
 }
 
 // Which stage of the evening the ramp is in. Callers map this to a glyph --
-// the names stay here so the indicator mark and the panel cannot disagree
-// about where the boundaries are, while the glyphs live in the QML.
+// the boundaries stay here, the glyphs live in the QML.
 function rampStage(tinted, fraction, mode) {
   if (mode === "on") return "on"
   if (mode === "off") return "off"
